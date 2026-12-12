@@ -77,7 +77,7 @@ function toks(s){
   })||[];
 }
 
-function docs(){let d=S.get('docs',null);if(!d){d=JSON.parse(JSON.stringify(DOCS));S.set('docs',d)}return d}
+function docs(){let d=S.get('docs',null);if(!d||!d.length||!d[0].en){d=JSON.parse(JSON.stringify(DOCS));S.set('docs',d)}return d}
 function saveDocs(d){S.set('docs',d)}
 function messages(){return S.get('messages',[])}
 function saveMessages(m){S.set('messages',m)}
